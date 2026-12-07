@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+functions/api/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Runtime data and local exports
+*.log
+*.bak
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+coverage/
+uploads/
+
+# Archives and generated artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json

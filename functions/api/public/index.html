@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>种子盒 · 公益素材 AI 工作台</title>
+  <meta name="description" content="为公益机构打造的素材工作台：收录真实现场素材、管理授权、组织手机拍摄清单，并导出 60 秒脚本与剪辑清单。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261203a" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            },
+            ink: {
+              50:  '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 24px -8px rgba(15, 23, 42, 0.12)',
+            glow: '0 0 0 4px rgba(249, 115, 22, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-ink-50 text-ink-800 font-sans antialiased">
+  <div id="app"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[100] hidden"></div>
+
+  <!-- Modal -->
+  <div id="modal-root"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/gateway.js?v=20261203a"></script>
+  <script src="js/ai.js?v=20261203a"></script>
+  <script src="js/benchmark.js?v=20261203a"></script>
+  <script src="js/storage.js?v=20261203a"></script>
+  <script src="js/views.js?v=20261203a"></script>
+  <script src="js/app.js?v=20261203a"></script>
+</body>
+</html>

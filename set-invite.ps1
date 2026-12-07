@@ -1,33 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-# 自动探测 node：优先 PATH，再回退常见安装位置；避免写死某一台机器的路径
-$nodeCmd = Get-Command node -ErrorAction SilentlyContinue
-if ($nodeCmd) {
-  $node = $nodeCmd.Source
-} else {
-  $candidates = @(
-    "$env:ProgramFiles\nodejs\node.exe",
-    "${env:ProgramFiles(x86)}\nodejs\node.exe",
-    "$env:LOCALAPPDATA\Programs\Nodejs\node.exe",
-    "$env:USERPROFILE\.trae-cn\sdks\versions\node\current\node.exe"
-  )
-  $node = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-}
-if (-not $node -or -not (Test-Path $node)) {
-  Write-Error '未找到 node.exe，请先安装 Node.js 或将其加入 PATH。'
-  exit 1
-}
-Write-Host "Using node: $node"
-
-$cli = Join-Path $PSScriptRoot 'node_modules\@cloudbase\cli\bin\tcb'
-Set-Location $PSScriptRoot
-
-Write-Host 'Updating api function with REGISTER_CODE...'
-& $node $cli fn deploy api --force --install-dependency false
-if ($LASTEXITCODE -ne 0) {
-  Write-Host 'Update failed. Please copy the error above.'
-  Read-Host 'Press Enter to close'
-  exit 1
-}
-Write-Host 'Done. Invite code has been applied.'
-Read-Host 'Press Enter to close'
+Write-Host 'REGISTER_CODE is intentionally not stored in this repository.'
+Write-Host 'Configure it in the CloudBase console under the api function environment variables.'
+Write-Host 'After saving the variable, run .\deploy.ps1 to deploy the function.'
+exit 1

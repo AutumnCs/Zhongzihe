@@ -23,7 +23,7 @@ $cli = Join-Path $PSScriptRoot 'node_modules\@cloudbase\cli\bin\tcb'
 Set-Location $PSScriptRoot
 
 Write-Host '[1/2] Deploying api function...'
-& $node $cli fn deploy api --force --install-dependency false
+& $node $cli fn deploy api --force --install-dependency true
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'Deploy failed. Please copy the error above.'
   Read-Host 'Press Enter to close'

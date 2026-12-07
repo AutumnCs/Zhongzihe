@@ -10,7 +10,7 @@ if errorlevel 1 (
 )
 
 echo [1/2] Deploying api function...
-call "node_modules\.bin\tcb.cmd" fn deploy api --force --install-dependency false
+call "node_modules\.bin\tcb.cmd" fn deploy api --force --install-dependency true
 if errorlevel 1 (
   echo Deploy failed.
   pause
